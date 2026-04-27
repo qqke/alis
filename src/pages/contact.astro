@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contactLinks } from '../data/site';
+---
+
+<BaseLayout
+  title="お問い合わせ | 株式会社往来情報サービス"
+  description="株式会社往来情報サービスへのお問い合わせページ。メールフォーム形式で静的に実装しています。"
+  currentPath="/contact/"
+>
+  <section class="page">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h1 class="page-title">お問い合わせ</h1>
+        <p class="section-copy">
+          GitHub Pages にそのまま載るよう、静的なフォームとして実装しています。送信するとメールソフトが開く方式なので、バックエンドなしでも使えます。
+        </p>
+      </div>
+
+      <div class="contact-layout">
+        <article class="contact-card" data-reveal>
+          <h2 class="section-title">連絡先</h2>
+          <p class="section-copy">会社所在地と代表連絡先を確認できます。</p>
+          <p class="meta">住所</p>
+          <p>{contactLinks.address}</p>
+          <p class="meta">電話</p>
+          <p><a href={`tel:${contactLinks.phone}`}>{contactLinks.phone}</a></p>
+          <p class="meta">採用メール</p>
+          <p><a href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a></p>
+        </article>
+
+        <article class="contact-card" data-reveal>
+          <h2 class="section-title">フォーム</h2>
+          <form class="contact-form" action={`mailto:${contactLinks.email}`} method="post" enctype="text/plain">
+            <div class="field">
+              <label for="name">名前</label>
+              <input id="name" name="name" type="text" placeholder="山田 太郎" />
+            </div>
+            <div class="field">
+              <label for="email">メール</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" />
+            </div>
+            <div class="field">
+              <label for="message">コメントまたはメッセージ</label>
+              <textarea id="message" name="message" placeholder="お問い合わせ内容をご記入ください"></textarea>
+            </div>
+            <button class="button primary" type="submit">送信する</button>
+          </form>
+          <p class="form-note">送信後はメールアプリが開きます。もし開かない場合は、上記メールアドレス宛に直接ご連絡ください。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

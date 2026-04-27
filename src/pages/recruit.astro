@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { recruitInfo } from '../data/site';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="採用情報 | 株式会社往来情報サービス"
+  description="株式会社往来情報サービスの採用情報。募集職種、雇用形態、待遇、応募資格、勤務条件を掲載しています。"
+  currentPath="/recruit/"
+>
+  <section class="page">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Recruit</p>
+        <h1 class="page-title">採用情報</h1>
+        <p class="section-copy">
+          モバイルでは折りたたみ感覚で順番に追えるように、デスクトップでは横並びで比較しやすいように構成しています。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel" data-reveal>
+          <h2 class="section-title">募集職種</h2>
+          <ul>
+            {recruitInfo.positions.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+        <article class="panel" data-reveal>
+          <h2 class="section-title">雇用形態</h2>
+          <ul>
+            {recruitInfo.types.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell grid-2">
+      <article class="panel" data-reveal>
+        <h2 class="section-title">待遇</h2>
+        <ul>
+          {recruitInfo.benefits.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>{recruitInfo.referral}</p>
+        <p>{recruitInfo.raise}</p>
+      </article>
+
+      <article class="panel" data-reveal>
+        <h2 class="section-title">応募条件と勤務地</h2>
+        <ul>
+          {recruitInfo.qualifications.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>{recruitInfo.workplace}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell grid-2">
+      <article class="panel" data-reveal>
+        <h2 class="section-title">休日・休暇</h2>
+        <ul>
+          {recruitInfo.holidays.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+
+      <article class="panel" data-reveal>
+        <h2 class="section-title">応募方法</h2>
+        <ul>
+          {recruitInfo.apply.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="actions" style="margin-top: 1rem;">
+          <a class="button primary" href={`${base}contact/`}>お問い合わせへ</a>
+          <a class="button" href={`mailto:${recruitInfo.recruitEmail}`}>メールを開く</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
