@@ -1,55 +1,106 @@
 ---
+import SectionHeading from '../components/SectionHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { contactLinks } from '../data/site';
+
+const mapQuery = encodeURIComponent(contactLinks.address);
 ---
 
 <BaseLayout
   title="お問い合わせ | 株式会社往来情報サービス"
-  description="株式会社往来情報サービスへのお問い合わせページ。メールフォーム形式で静的に実装しています。"
+  description="株式会社往来情報サービスへのお問い合わせページ。地図、住所、電話、メールフォームを掲載しています。"
   currentPath="/contact/"
 >
-  <section class="page">
-    <div class="shell">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">Contact</p>
-        <h1 class="page-title">お問い合わせ</h1>
-        <p class="section-copy">
-          GitHub Pages にそのまま載るよう、静的なフォームとして実装しています。送信するとメールソフトが開く方式なので、バックエンドなしでも使えます。
-        </p>
-      </div>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="Contact"
+        title="お問い合わせ"
+        copy="所在地、連絡先、問い合わせフォームをひとつにまとめた、静的サイトでも使いやすい連絡ページです。"
+      />
 
-      <div class="contact-layout">
-        <article class="contact-card" data-reveal>
-          <h2 class="section-title">連絡先</h2>
-          <p class="section-copy">会社所在地と代表連絡先を確認できます。</p>
-          <p class="meta">住所</p>
-          <p>{contactLinks.address}</p>
-          <p class="meta">電話</p>
-          <p><a href={`tel:${contactLinks.phone}`}>{contactLinks.phone}</a></p>
-          <p class="meta">採用メール</p>
-          <p><a href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a></p>
-        </article>
+      <div class="mt-10 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5 p-3 shadow-lg shadow-slate-950/20 backdrop-blur-md" data-reveal>
+          <iframe
+            title="Google 地図"
+            src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="h-[20rem] w-full rounded-[1.1rem] border-0 sm:h-[26rem]"
+          ></iframe>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-2 pb-1">
+            <p class="text-sm leading-7 text-slate-300">{contactLinks.address}</p>
+            <a class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-cyan-400/10" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer">
+              Google マップで開く
+            </a>
+          </div>
+        </div>
 
-        <article class="contact-card" data-reveal>
-          <h2 class="section-title">フォーム</h2>
-          <form class="contact-form" action={`mailto:${contactLinks.email}`} method="post" enctype="text/plain">
-            <div class="field">
-              <label for="name">名前</label>
-              <input id="name" name="name" type="text" placeholder="山田 太郎" />
-            </div>
-            <div class="field">
-              <label for="email">メール</label>
-              <input id="email" name="email" type="email" placeholder="name@example.com" />
-            </div>
-            <div class="field">
-              <label for="message">コメントまたはメッセージ</label>
-              <textarea id="message" name="message" placeholder="お問い合わせ内容をご記入ください"></textarea>
-            </div>
-            <button class="button primary" type="submit">送信する</button>
-          </form>
-          <p class="form-note">送信後はメールアプリが開きます。もし開かない場合は、上記メールアドレス宛に直接ご連絡ください。</p>
-        </article>
+        <div class="grid gap-4" data-reveal>
+          <article class="rounded-[1.5rem] border border-white/10 bg-slate-950/55 p-6 backdrop-blur-md">
+            <h3 class="text-lg font-semibold text-white">連絡先</h3>
+            <dl class="mt-5 space-y-4 text-sm leading-7 text-slate-300">
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">住所</dt>
+                <dd class="mt-2">{contactLinks.address}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">電話</dt>
+                <dd class="mt-2"><a class="text-white transition hover:text-cyan-200" href={`tel:${contactLinks.phone}`}>{contactLinks.phone}</a></dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">採用メール</dt>
+                <dd class="mt-2"><a class="text-white transition hover:text-cyan-200" href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a></dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="rounded-[1.5rem] border border-white/10 bg-slate-950/55 p-6 backdrop-blur-md">
+            <h3 class="text-lg font-semibold text-white">フォーム</h3>
+            <form class="mt-5 grid gap-4" id="contact-form">
+              <label class="grid gap-2 text-sm text-slate-300">
+                <span class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">名前</span>
+                <input class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/40 focus:bg-cyan-400/8" id="name" name="name" type="text" placeholder="山田 太郎" />
+              </label>
+              <label class="grid gap-2 text-sm text-slate-300">
+                <span class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">メール</span>
+                <input class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/40 focus:bg-cyan-400/8" id="email" name="email" type="email" placeholder="name@example.com" />
+              </label>
+              <label class="grid gap-2 text-sm text-slate-300">
+                <span class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">コメントまたはメッセージ</span>
+                <textarea class="min-h-40 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/40 focus:bg-cyan-400/8" id="message" name="message" placeholder="お問い合わせ内容をご記入ください"></textarea>
+              </label>
+              <button class="inline-flex w-fit items-center rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200" type="submit">送信する</button>
+            </form>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script type="module">
+  const form = document.querySelector('#contact-form');
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const name = String(formData.get('name') ?? '').trim();
+      const email = String(formData.get('email') ?? '').trim();
+      const message = String(formData.get('message') ?? '').trim();
+
+      const subject = encodeURIComponent(`ALISお問い合わせ${name ? ` - ${name}` : ''}`);
+      const body = encodeURIComponent(
+        [
+          `お名前: ${name || '未入力'}`,
+          `メール: ${email || '未入力'}`,
+          '',
+          message || 'お問い合わせ内容を入力してください。',
+        ].join('\n')
+      );
+
+      window.location.href = `mailto:hr@alis.co.jp?subject=${subject}&body=${body}`;
+    });
+  }
+</script>

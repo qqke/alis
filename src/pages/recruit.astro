@@ -1,6 +1,8 @@
 ---
+import SectionHeading from '../components/SectionHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { recruitInfo } from '../data/site';
+
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -9,26 +11,24 @@ const base = import.meta.env.BASE_URL;
   description="株式会社往来情報サービスの採用情報。募集職種、雇用形態、待遇、応募資格、勤務条件を掲載しています。"
   currentPath="/recruit/"
 >
-  <section class="page">
-    <div class="shell">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">Recruit</p>
-        <h1 class="page-title">採用情報</h1>
-        <p class="section-copy">
-          モバイルでは折りたたみ感覚で順番に追えるように、デスクトップでは横並びで比較しやすいように構成しています。
-        </p>
-      </div>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="Recruit"
+        title="採用情報"
+        copy="必要な情報を一目で読み取りやすくまとめ、スマホでも横に疲れない構成にしています。"
+      />
 
-      <div class="grid-2">
-        <article class="panel" data-reveal>
-          <h2 class="section-title">募集職種</h2>
-          <ul>
+      <div class="mt-10 grid gap-4 lg:grid-cols-2">
+        <article class="rounded-[1.35rem] border border-white/10 bg-white/5 p-6 backdrop-blur-md" data-reveal>
+          <h3 class="text-lg font-semibold text-white">募集職種</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
             {recruitInfo.positions.map((item) => <li>{item}</li>)}
           </ul>
         </article>
-        <article class="panel" data-reveal>
-          <h2 class="section-title">雇用形態</h2>
-          <ul>
+        <article class="rounded-[1.35rem] border border-white/10 bg-white/5 p-6 backdrop-blur-md" data-reveal>
+          <h3 class="text-lg font-semibold text-white">雇用形態</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
             {recruitInfo.types.map((item) => <li>{item}</li>)}
           </ul>
         </article>
@@ -36,46 +36,50 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
-  <section class="section">
-    <div class="shell grid-2">
-      <article class="panel" data-reveal>
-        <h2 class="section-title">待遇</h2>
-        <ul>
-          {recruitInfo.benefits.map((item) => <li>{item}</li>)}
-        </ul>
-        <p>{recruitInfo.referral}</p>
-        <p>{recruitInfo.raise}</p>
-      </article>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-4 lg:grid-cols-2">
+        <article class="rounded-[1.35rem] border border-white/10 bg-slate-950/55 p-6 backdrop-blur-md" data-reveal>
+          <h3 class="text-lg font-semibold text-white">待遇</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+            {recruitInfo.benefits.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="mt-5 rounded-2xl border border-cyan-300/10 bg-cyan-400/8 p-4 text-sm leading-7 text-slate-200">{recruitInfo.referral}</p>
+          <p class="mt-4 text-sm leading-7 text-slate-300">{recruitInfo.raise}</p>
+        </article>
 
-      <article class="panel" data-reveal>
-        <h2 class="section-title">応募条件と勤務地</h2>
-        <ul>
-          {recruitInfo.qualifications.map((item) => <li>{item}</li>)}
-        </ul>
-        <p>{recruitInfo.workplace}</p>
-      </article>
+        <article class="rounded-[1.35rem] border border-white/10 bg-slate-950/55 p-6 backdrop-blur-md" data-reveal>
+          <h3 class="text-lg font-semibold text-white">応募条件と勤務地</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+            {recruitInfo.qualifications.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="mt-5 text-sm leading-7 text-slate-300">{recruitInfo.workplace}</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="shell grid-2">
-      <article class="panel" data-reveal>
-        <h2 class="section-title">休日・休暇</h2>
-        <ul>
-          {recruitInfo.holidays.map((item) => <li>{item}</li>)}
-        </ul>
-      </article>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-4 lg:grid-cols-2">
+        <article class="rounded-[1.35rem] border border-white/10 bg-white/5 p-6 backdrop-blur-md" data-reveal>
+          <h3 class="text-lg font-semibold text-white">休日・休暇</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+            {recruitInfo.holidays.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
 
-      <article class="panel" data-reveal>
-        <h2 class="section-title">応募方法</h2>
-        <ul>
-          {recruitInfo.apply.map((item) => <li>{item}</li>)}
-        </ul>
-        <div class="actions" style="margin-top: 1rem;">
-          <a class="button primary" href={`${base}contact/`}>お問い合わせへ</a>
-          <a class="button" href={`mailto:${recruitInfo.recruitEmail}`}>メールを開く</a>
-        </div>
-      </article>
+        <article class="rounded-[1.35rem] border border-white/10 bg-white/5 p-6 backdrop-blur-md" data-reveal>
+          <h3 class="text-lg font-semibold text-white">応募方法</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+            {recruitInfo.apply.map((item) => <li>{item}</li>)}
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a class="inline-flex items-center rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200" href={`${base}contact/`}>お問い合わせへ</a>
+            <a class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-cyan-400/10" href={`mailto:${recruitInfo.recruitEmail}`}>メールを開く</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 </BaseLayout>
